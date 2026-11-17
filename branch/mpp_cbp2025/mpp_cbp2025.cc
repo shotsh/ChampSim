@@ -5,11 +5,35 @@
 #include "mpp_cbp2025.h"
 #include "instruction.h"
 
+#include <array>
+#include <assert.h>
+#include <cstdint>
+#include <ctype.h>
+#include <inttypes.h>
+#include <iostream>
+#include <list>
+#include <map>
+#include <math.h>
+#include <optional>
+#include <ostream>
 #include <stdexcept>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <unordered_map>
+#include <vector>
 
+// Other CBP predictors in the same binary define file-scope tables with the same names, so these sources get internal linkage.
+// Their system headers are included above so that the unnamed namespace holds only the predictor's own names.
+namespace
+{
 #include "internal/sim_common_structs.inc"
 #include "internal/cbp2016_tage_sc_l.inc"
 #include "internal/my_cond_branch_predictor.inc"
+} // namespace
 
 namespace
 {

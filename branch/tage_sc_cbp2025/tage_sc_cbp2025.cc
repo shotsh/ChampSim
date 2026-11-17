@@ -1,8 +1,23 @@
 #include "tage_sc_cbp2025.h"
 
+#include <array>
+#include <assert.h>
+#include <inttypes.h>
+#include <iostream>
+#include <math.h>
 #include <stdexcept>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unordered_map>
+#include <vector>
 
+// Other CBP predictors in the same binary define file-scope tables with the same names, so this source gets internal linkage.
+// Its system headers are included above so that the unnamed namespace holds only the predictor's own names.
+namespace
+{
 #include "my_cond_branch_predictor.inc"  // CBP2025 code (global cbp2025 instance at line 2271; .inc to avoid ChampSim auto-include)
+} // namespace
 #include "instruction.h"               // BRANCH_* constants
 
 // CBP2025 predictor instance: defined as `static CBP2025 cbp2025;` at end of
