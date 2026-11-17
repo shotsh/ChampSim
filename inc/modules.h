@@ -926,6 +926,15 @@ struct branch_predictor : public module_base<branch_predictor, core_module> {
   virtual void last_branch_result(champsim::address ip, champsim::address target, bool taken, uint8_t branch_type) = 0;
 
   /**
+   * Same as above, plus the address of the instruction that follows the branch in the trace.
+   * The default forwards to the overload above.
+   */
+  virtual void last_branch_result(champsim::address ip, champsim::address target, champsim::address /*next_ip*/, bool taken, uint8_t branch_type)
+  {
+    last_branch_result(ip, target, taken, branch_type);
+  }
+
+  /**
    * Called when a branch direction prediction is needed.
    *
    * \param ip The instruction pointer of the branch.
