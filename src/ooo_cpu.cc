@@ -31,6 +31,9 @@
 #include "instruction.h"
 #include "util/span.h"
 
+#include <cstdlib>
+#include <string>
+
 long O3_CPU::operate()
 {
   long progress{0};
@@ -135,7 +138,18 @@ bool O3_CPU::do_predict_branch(ooo_model_instr& arch_instr)
   // handle branch prediction for all instructions as at this point we do not know if the instruction is a branch
   sim_stats.total_branch_types.increment(arch_instr.branch);
   auto [predicted_branch_target, always_taken] = impl_btb_prediction(arch_instr.ip, arch_instr.branch);
-  arch_instr.branch_prediction = impl_predict_branch(arch_instr.ip, predicted_branch_target, always_taken, arch_instr.branch) || always_taken;
+
+  if(bp_accuracy < 0)
+        arch_instr.branch_prediction = impl_predict_branch(arch_instr.ip, predicted_branch_target, always_taken, arch_instr.branch) || always_taken;
+  else
+  {
+    std::bernoulli_distribution dist(bp_accuracy);
+    if (dist(rng))
+        arch_instr.branch_prediction = arch_instr.branch_taken;
+    else
+        arch_instr.branch_prediction = !arch_instr.branch_taken;
+  }
+
   if (!arch_instr.branch_prediction) {
     predicted_branch_target = champsim::address{};
   }

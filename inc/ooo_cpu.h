@@ -44,6 +44,11 @@
 #include "register_allocator.h"
 #include "util/to_underlying.h"
 
+#include <algorithm>
+#include <cstdlib>
+#include <random>
+#include <string>
+
 class CACHE;
 class CacheBus
 {
@@ -100,6 +105,11 @@ public:
   using stats_type = cpu_stats;
 
   stats_type roi_stats{}, sim_stats{};
+
+  // branch predictor accuracy
+  std::random_device rnd_dev;
+  std::mt19937 rng{rnd_dev()};
+  double bp_accuracy{-1.0};
 
   // instruction buffer
   struct dib_shift {
@@ -245,6 +255,9 @@ public:
     // Construct BTB submodules
     for (const auto& sub : builder.get_submodules("btb"))
       btb_module_pimpl.push_back(champsim::modules::btb::create_instance(sub, static_cast<champsim::modules::core_module*>(this)));
+
+    const char* const branch_accuracy_env = std::getenv("BP_ACCURACY");
+    bp_accuracy = branch_accuracy_env ? std::clamp(0.0, 1.0, std::stod(branch_accuracy_env)) : -1.0;
   }
 };
 
