@@ -150,6 +150,15 @@ bool O3_CPU::do_predict_branch(ooo_model_instr& arch_instr)
         arch_instr.branch_prediction = !arch_instr.branch_taken;
   }
 
+  if(btb_accuracy >= 0)
+  {
+    std::bernoulli_distribution dist(btb_accuracy);
+    if (dist(rng))
+        predicted_branch_target = arch_instr.branch_target;
+    else
+        predicted_branch_target = champsim::address{};
+  }
+
   if (!arch_instr.branch_prediction) {
     predicted_branch_target = champsim::address{};
   }

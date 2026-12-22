@@ -110,6 +110,7 @@ public:
   std::random_device rnd_dev;
   std::mt19937 rng{rnd_dev()};
   double bp_accuracy{-1.0};
+  double btb_accuracy{-1.0};
 
   // instruction buffer
   struct dib_shift {
@@ -258,6 +259,9 @@ public:
 
     const char* const branch_accuracy_env = std::getenv("BP_ACCURACY");
     bp_accuracy = branch_accuracy_env ? std::clamp(0.0, 1.0, std::stod(branch_accuracy_env)) : -1.0;
+
+    const char* const btb_accuracy_env = std::getenv("BTB_ACCURACY");
+    btb_accuracy = btb_accuracy_env ? std::clamp(0.0, 1.0, std::stod(btb_accuracy_env)) : -1.0;
   }
 };
 
